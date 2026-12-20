@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "actester",
+  "version": "${version}",
+  "name": "AC Tester",
+  "description": "Configurable test cheats for testing your own anticheat.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.actester.ACTester"]
+  },
+  "mixins": ["actester.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.12.0",
+    "fabric": "*",
+    "minecraft": "1.16.x"
+  }
+}
