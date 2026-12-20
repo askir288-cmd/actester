@@ -1,10 +1,6 @@
 package com.example.actester;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -18,44 +14,24 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import org.lwjgl.glfw.GLFW;
 
-public class ACTester implements ClientModInitializer {
-    private static KeyBinding kSpeed, kFly, kNoFall, kTimer, kReach, kXray, kAura;
-
-    @Override
-    public void onInitializeClient() {
-        String cat = "category.actester";
-        kSpeed = reg("key.actester.speed", GLFW.GLFW_KEY_V, cat);
-        kFly = reg("key.actester.fly", GLFW.GLFW_KEY_G, cat);
-        kNoFall = reg("key.actester.nofall", GLFW.GLFW_KEY_N, cat);
-        kTimer = reg("key.actester.timer", GLFW.GLFW_KEY_B, cat);
-        kReach = reg("key.actester.reach", GLFW.GLFW_KEY_R, cat);
-        kXray = reg("key.actester.xray", GLFW.GLFW_KEY_X, cat);
-        kAura = reg("key.actester.killaura", GLFW.GLFW_KEY_K, cat);
-
-        ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
-    }
-
-    private static KeyBinding reg(String name, int key, String cat) {
-        return KeyBindingHelper.registerKeyBinding(new KeyBinding(name, key, cat));
-    }
+public class ACTester {
 
     public static void msg(String text) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player != null) mc.player.sendMessage(new LiteralText("[AC] " + text), false);
     }
 
-    private void onTick(MinecraftClient mc) {
+    public static void onTick(MinecraftClient mc) {
         ClientPlayerEntity p = mc.player;
         if (p == null) return;
 
-        while (kSpeed.wasPressed()) { Config.speed = !Config.speed; msg("speed " + Config.speed); }
-        while (kFly.wasPressed()) { Config.fly = !Config.fly; msg("fly " + Config.fly); }
-        while (kNoFall.wasPressed()) { Config.nofall = !Config.nofall; msg("nofall " + Config.nofall); }
-        while (kTimer.wasPressed()) { Config.timer = !Config.timer; msg("timer " + Config.timer); }
-        while (kAura.wasPressed()) { Config.killaura = !Config.killaura; msg("killaura " + Config.killaura); }
-        while (kXray.wasPressed()) { XRay.set(!XRay.enabled); msg("xray " + XRay.enabled); }
+        while (Keys.SPEED.wasPressed()) { Config.speed = !Config.speed; msg("speed " + Config.speed); }
+        while (Keys.FLY.wasPressed()) { Config.fly = !Config.fly; msg("fly " + Config.fly); }
+        while (Keys.NOFALL.wasPressed()) { Config.nofall = !Config.nofall; msg("nofall " + Config.nofall); }
+        while (Keys.TIMER.wasPressed()) { Config.timer = !Config.timer; msg("timer " + Config.timer); }
+        while (Keys.AURA.wasPressed()) { Config.killaura = !Config.killaura; msg("killaura " + Config.killaura); }
+        while (Keys.XRAY.wasPressed()) { XRay.set(!XRay.enabled); msg("xray " + XRay.enabled); }
 
         if (Config.speed) moveHorizontal(p, 0.2873 * Config.speedMult);
 
@@ -76,11 +52,11 @@ public class ACTester implements ClientModInitializer {
             }
         }
 
-        if (kReach.isPressed()) reachHit(p);
+        if (Keys.REACH.isPressed()) reachHit(p);
         if (Config.killaura) killAura(mc, p);
     }
 
-    private void moveHorizontal(ClientPlayerEntity p, double speed) {
+    private static void moveHorizontal(ClientPlayerEntity p, double speed) {
         float f = p.input.movementForward;
         float s = p.input.movementSideways;
         if (f == 0 && s == 0) return;
@@ -94,7 +70,7 @@ public class ACTester implements ClientModInitializer {
         p.setVelocity(vx, p.getVelocity().y, vz);
     }
 
-    private void reachHit(ClientPlayerEntity p) {
+    private static void reachHit(ClientPlayerEntity p) {
         if (p.getAttackCooldownProgress(0.0f) < 0.9f) return;
         double dist = Config.reachDist;
         Vec3d eye = p.getCameraPosVec(1.0f);
@@ -109,7 +85,7 @@ public class ACTester implements ClientModInitializer {
         p.resetLastAttackedTicks();
     }
 
-    private void killAura(MinecraftClient mc, ClientPlayerEntity p) {
+    private static void killAura(MinecraftClient mc, ClientPlayerEntity p) {
         if (mc.world == null) return;
         if (p.getAttackCooldownProgress(0.0f) < Config.kaCooldown) return;
 
