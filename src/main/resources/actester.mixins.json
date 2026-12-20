@@ -7,7 +7,9 @@
     "NetworkHandlerMixin",
     "PlayerMixin",
     "PlayerMoveC2SPacketAccessor",
-    "BlockMixin"
+    "BlockMixin",
+    "MinecraftClientMixin",
+    "GameOptionsMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
