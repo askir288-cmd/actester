@@ -1,0 +1,10 @@
+{
+  "category.actester": "AC Tester",
+  "key.actester.speed": "Toggle Speed",
+  "key.actester.fly": "Toggle Fly",
+  "key.actester.nofall": "Toggle NoFall",
+  "key.actester.timer": "Toggle Timer",
+  "key.actester.xray": "Toggle X-Ray",
+  "key.actester.killaura": "Toggle KillAura",
+  "key.actester.reach": "Reach hit (hold)"
+}
