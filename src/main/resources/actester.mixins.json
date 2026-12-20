@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.actester.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "NetworkHandlerMixin",
+    "PlayerMixin",
+    "PlayerMoveC2SPacketAccessor",
+    "BlockMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
