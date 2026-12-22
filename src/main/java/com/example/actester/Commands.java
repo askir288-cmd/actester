@@ -76,8 +76,7 @@ public class Commands {
                     ACTester.msg(".xray [on|off] | .xray scan [r] | .xray add/remove <block> | .xray list");
                 }
                 return true;
-            }
-            case "killaura":
+            }            case "killaura":
             case "ka": {
                 String sub = a.length > 1 ? a[1].toLowerCase() : "";
                 if (sub.equals("players")) Config.kaPlayers = !Config.kaPlayers;
@@ -104,4 +103,15 @@ public class Commands {
                         + " | fly=" + Config.fly + " " + Config.flySpeed + " jitter=" + Config.flyJitter
                         + " | nofall=" + Config.nofall
                         + " | akb=" + Config.antiKb
-                        + " | timer=" + Config.timer + " +" + Conf
+                        + " | timer=" + Config.timer + " +" + Config.timerExtra
+                        + " | reach=" + Config.reachDist);
+                return true;
+            case "help":
+                ACTester.msg(".speed [x] .fly [v] .jitter .nofall .akb .timer [n] .reach [d] .xray .ka .off .status");
+                ACTester.msg("Keys: V speed, G fly, N nofall, B timer, R reach hit (hold), X xray, K killaura");
+                return true;
+            default:
+                return false;
+        }
+    }
+}
