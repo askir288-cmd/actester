@@ -93,7 +93,16 @@ public class Commands {
                         + " rotate=" + Config.kaRotate + " cd>=" + Config.kaCooldown);
                 return true;
             }
+            case "totem":
+                PvpModules.totem = !PvpModules.totem;
+                ACTester.msg("autototem " + PvpModules.totem);
+                return true;
+            case "heal":
+                PvpModules.heal = !PvpModules.heal;
+                ACTester.msg("autoheal " + PvpModules.heal);
+                return true;
             case "off":
+                PvpModules.totem = PvpModules.heal = false;
                 Config.speed = Config.fly = Config.nofall = Config.timer = Config.killaura = Config.antiKb = false;
                 XRay.set(false);
                 ACTester.msg("all off");
@@ -107,7 +116,7 @@ public class Commands {
                         + " | reach=" + Config.reachDist);
                 return true;
             case "help":
-                ACTester.msg(".speed [x] .fly [v] .jitter .nofall .akb .timer [n] .reach [d] .xray .ka .off .status");
+                ACTester.msg(".speed [x] .fly [v] .jitter .nofall .akb .timer [n] .reach [d] .xray .ka .totem .heal .off .status");
                 ACTester.msg("Keys: V speed, G fly, N nofall, B timer, R reach hit (hold), X xray, K killaura");
                 return true;
             default:

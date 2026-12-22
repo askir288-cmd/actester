@@ -26,6 +26,8 @@ public class ACTester {
         ClientPlayerEntity p = mc.player;
         if (p == null) return;
 
+        PvpModules.tick(mc);
+
         while (Keys.SPEED.wasPressed()) { Config.speed = !Config.speed; msg("speed " + Config.speed); }
         while (Keys.FLY.wasPressed()) { Config.fly = !Config.fly; msg("fly " + Config.fly); }
         while (Keys.NOFALL.wasPressed()) { Config.nofall = !Config.nofall; msg("nofall " + Config.nofall); }
