@@ -1,6 +1,7 @@
 package com.example.actester;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.screen.slot.SlotActionType;
 
@@ -29,11 +30,19 @@ public class PvpModules {
     }
 
     private static void autoHeal(MinecraftClient mc) {
-        if (heal && mc.currentScreen == null && mc.player.getHealth() <= 12f) {
+        if (heal && mc.currentScreen == null) {
+            boolean lowHp = mc.player.getHealth() <= 12f;
+            boolean hungry = mc.player.getHungerManager().getFoodLevel() <= 14;
+            int slot = -1;
             for (int i = 0; i < 9; i++) {
-                if (mc.player.inventory.getStack(i).getItem() != Items.GOLDEN_APPLE) continue;
+                Item item = mc.player.inventory.getStack(i).getItem();
+                boolean apple = item == Items.GOLDEN_APPLE || item == Items.ENCHANTED_GOLDEN_APPLE;
+                if (lowHp && apple) { slot = i; break; }
+                if (hungry && slot == -1 && item.isFood() && !apple && !isBadFood(item)) slot = i;
+            }
+            if (slot != -1) {
                 if (oldSlot == -1) oldSlot = mc.player.inventory.selectedSlot;
-                mc.player.inventory.selectedSlot = i;
+                mc.player.inventory.selectedSlot = slot;
                 mc.options.keyUse.setPressed(true);
                 return;
             }
@@ -43,5 +52,12 @@ public class PvpModules {
             mc.player.inventory.selectedSlot = oldSlot;
             oldSlot = -1;
         }
+    }
+
+    private static boolean isBadFood(Item item) {
+        return item == Items.ROTTEN_FLESH || item == Items.SPIDER_EYE
+                || item == Items.PUFFERFISH || item == Items.POISONOUS_POTATO
+                || item == Items.CHORUS_FRUIT || item == Items.CHICKEN
+                || item == Items.SUSPICIOUS_STEW;
     }
 }
