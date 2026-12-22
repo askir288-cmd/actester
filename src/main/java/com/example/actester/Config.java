@@ -1,7 +1,7 @@
 package com.example.actester;
 
 public class Config {
-    public static boolean speed, fly, flyJitter, nofall, timer, reach;
+    public static boolean speed, fly, flyJitter, nofall, timer, reach, antiKb;
     public static boolean killaura, kaPlayers = true, kaMobs = false, kaRotate = true;
 
     public static double speedMult = 1.3;
