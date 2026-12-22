@@ -6,5 +6,6 @@
   "key.actester.timer": "Toggle Timer",
   "key.actester.xray": "Toggle X-Ray",
   "key.actester.killaura": "Toggle KillAura",
-  "key.actester.reach": "Reach hit (hold)"
+  "key.actester.reach": "Reach hit (hold)",
+  "key.actester.menu": "Open menu"
 }
