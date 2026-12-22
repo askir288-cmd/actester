@@ -27,6 +27,7 @@ public class ACTester {
         if (p == null) return;
 
         PvpModules.tick(mc);
+        while (Keys.MENU.wasPressed()) mc.openScreen(new MenuScreen());
 
         while (Keys.SPEED.wasPressed()) { Config.speed = !Config.speed; msg("speed " + Config.speed); }
         while (Keys.FLY.wasPressed()) { Config.fly = !Config.fly; msg("fly " + Config.fly); }

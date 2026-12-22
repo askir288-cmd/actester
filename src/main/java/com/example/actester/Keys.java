@@ -13,5 +13,7 @@ public class Keys {
     public static final KeyBinding XRAY = new KeyBinding("key.actester.xray", GLFW.GLFW_KEY_X, CAT);
     public static final KeyBinding AURA = new KeyBinding("key.actester.killaura", GLFW.GLFW_KEY_K, CAT);
 
-    public static final KeyBinding[] ALL = {SPEED, FLY, NOFALL, TIMER, REACH, XRAY, AURA};
+    public static final KeyBinding MENU = new KeyBinding("key.actester.menu", GLFW.GLFW_KEY_RIGHT_SHIFT, CAT);
+
+    public static final KeyBinding[] ALL = {SPEED, FLY, NOFALL, TIMER, REACH, XRAY, AURA, MENU};
 }
