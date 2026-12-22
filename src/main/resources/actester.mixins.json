@@ -9,7 +9,8 @@
     "PlayerMoveC2SPacketAccessor",
     "BlockMixin",
     "MinecraftClientMixin",
-    "GameOptionsMixin"
+    "GameOptionsMixin",
+    "VelocityMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
