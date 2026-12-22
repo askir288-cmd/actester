@@ -10,8 +10,7 @@ public class PvpModules {
     private static int oldSlot = -1;
 
     public static void tick(MinecraftClient mc) {
-        if (mc.player == null || mc.interactionManager == null || mc.getCurrentServerEntry() == null
-                || !mc.getCurrentServerEntry().address.toLowerCase().contains()) return;
+        if (mc.player == null || mc.interactionManager == null) return;
         if (totem) autoTotem(mc);
         if (heal || oldSlot != -1) autoHeal(mc);
     }
