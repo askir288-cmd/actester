@@ -34,6 +34,11 @@ public class Commands {
                 Config.nofall = !Config.nofall;
                 ACTester.msg("nofall " + Config.nofall);
                 return true;
+            case "akb":
+            case "antikb":
+                Config.antiKb = !Config.antiKb;
+                ACTester.msg("anti-knockback " + Config.antiKb);
+                return true;
             case "timer":
                 if (num != null) { Config.timerExtra = Math.max(0, num.intValue()); Config.timer = true; }
                 else Config.timer = !Config.timer;
@@ -90,7 +95,7 @@ public class Commands {
                 return true;
             }
             case "off":
-                Config.speed = Config.fly = Config.nofall = Config.timer = Config.killaura = false;
+                Config.speed = Config.fly = Config.nofall = Config.timer = Config.killaura = Config.antiKb = false;
                 XRay.set(false);
                 ACTester.msg("all off");
                 return true;
@@ -98,15 +103,5 @@ public class Commands {
                 ACTester.msg("speed=" + Config.speed + " x" + Config.speedMult
                         + " | fly=" + Config.fly + " " + Config.flySpeed + " jitter=" + Config.flyJitter
                         + " | nofall=" + Config.nofall
-                        + " | timer=" + Config.timer + " +" + Config.timerExtra
-                        + " | reach=" + Config.reachDist);
-                return true;
-            case "help":
-                ACTester.msg(".speed [x] .fly [v] .jitter .nofall .timer [n] .reach [d] .xray .ka .off .status");
-                ACTester.msg("Keys: V speed, G fly, N nofall, B timer, R reach hit (hold), X xray, K killaura");
-                return true;
-            default:
-                return false;
-        }
-    }
-}
+                        + " | akb=" + Config.antiKb
+                        + " | timer=" + Config.timer + " +" + Conf
